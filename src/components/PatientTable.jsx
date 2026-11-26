@@ -1,212 +1,140 @@
-function PatientTable() {
 
- 
+function PatientTable({
+    patients,
+    onAddClick,
+    onEdit,
+    onDelete,
+    searchTerm,
+    onSearchChange
+}) {
 
-return (
+    return (
 
- 
+        <div className="card table-card">
 
-<div className="card table-card">
+            <div className="card-body">
 
- 
+                <div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
-<div className="card-body">
+                    <div>
+                        <h5 className="fw-bold">
+                            Patient Records
+                        </h5>
 
- 
+                        <small className="text-muted">
+                            Manage patient information
+                        </small>
+                    </div>
 
-<div className="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                    <button
+                        className="btn btn-primary"
+                        onClick={onAddClick}
+                    >
+                        <i className="bi bi-plus-circle me-1"></i>
+                        Add Patient
+                    </button>
 
- 
+                </div>
 
-<div>
+                {/* SEARCH INPUT */}
+                <div className="row mb-3">
 
-<h5 className="fw-bold">Patient Records</h5>
+                    <div className="col-md-4">
 
- 
+                        <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Search patient..."
+                            value={searchTerm}
+                            onChange={(e) =>
+                                onSearchChange(e.target.value)
+                            }
+                        />
 
-<small className="text-muted">
+                    </div>
 
-Manage patient information
+                </div>
 
-</small>
+                {/* PATIENT TABLE */}
+                <div className="table-responsive">
 
-</div>
+                    <table className="table table-hover">
 
- 
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-<button className="btn btn-primary">
+                        <tbody>
 
- 
+                            {patients.length > 0 ? (
 
-<i className="bi bi-plus-circle me-1"></i>
+                                patients.map((patient) => (
 
- 
+                                    <tr key={patient.id}>
 
-Add Patient
+                                        <td>{patient.id}</td>
 
- 
+                                        <td>{patient.fullName}</td>
 
-</button>
+                                        <td>{patient.email}</td>
 
- 
+                                        <td>{patient.phone}</td>
 
-</div>
+                                        <td>
+                                            <span className="badge bg-success">
+                                                Active
+                                            </span>
+                                        </td>
 
- 
+                                        <td>
 
-<div className="row mb-3">
+                                            <button
+                                                className="btn btn-sm btn-outline-primary me-1"
+                                                onClick={() => onEdit(patient)}
+                                            >
+                                                <i className="bi bi-pencil"></i>
+                                            </button>
 
- 
+                                            <button
+                                                className="btn btn-sm btn-outline-danger"
+                                                onClick={() => onDelete(patient.id)}
+                                            >
+                                                <i className="bi bi-trash"></i>
+                                            </button>
 
-<div className="col-md-4">
+                                        </td>
 
- 
+                                    </tr>
 
-<input
+                                ))
 
-type="text"
+                            ) : (
 
-className="form-control"
+                                <tr>
+                                    <td colSpan="6" className="text-center">
+                                        No patients found.
+                                    </td>
+                                </tr>
 
-placeholder="Search patient..."
+                            )}
 
-/>
+                        </tbody>
 
- 
+                    </table>
 
-</div>
+                </div>
 
- 
+            </div>
 
-</div>
-
- 
-
-<div className="table-responsive">
-
- 
-
-<table className="table table-hover">
-
- 
-
-<thead>
-
-<tr>
-
-<th>Patient ID</th>
-
-<th>Full Name</th>
-
-<th>Email</th>
-
-<th>Phone</th>
-
-<th>Status</th>
-
-<th>Actions</th>
-
-</tr>
-
-</thead>
-
- 
-
-<tbody>
-
- 
-
-<tr>
-
- 
-
-<td>880293</td>
-
- 
-
-<td>Andrew Jones</td>
-
- 
-
-<td>andrew@gmail.com</td>
-
- 
-
-<td>0712345673</td>
-
- 
-
-<td>
-
-<span className="badge bg-success">
-
-Active
-
-</span>
-
-</td>
-<td>
-
- 
-
-<button className="btn btn-sm btn-outline-info me-1">
-
-<i className="bi bi-eye"></i>
-
-</button>
-
- 
-
-<button className="btn btn-sm btn-outline-primary me-1">
-
-<i className="bi bi-pencil"></i>
-
-</button>
-
- 
-
-<button className="btn btn-sm btn-outline-danger">
-
-<i className="bi bi-trash"></i>
-
-</button>
-
- 
-
-</td>
-
- 
-
-</tr>
-
- 
-
-</tbody>
-
- 
-
-</table>
-
- 
-
-</div>
-
- 
-
-</div>
-
- 
-
-</div>
-
- 
-
-);
-
- 
-
+        </div>
+    );
 }
-
- 
 
 export default PatientTable;
